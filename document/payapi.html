@@ -53,6 +53,7 @@
                                 <li><a href="#支付订单查询" title="支付订单查询" smoothhashscroll="">支付订单查询</a></li>
                                 <li><a href="#銀行卡代付申请" title="銀行卡代付申请" smoothhashscroll="">銀行卡代付申请</a></li>
                                 <li><a href="#支付寶代付申请" title="支付寶代付申请" smoothhashscroll="">支付寶代付申请</a></li>
+                                <li><a href="#USDT代付申请" title="USDT代付申请" smoothhashscroll="">USDT代付申请</a></li>
                                 <li><a href="#代付异步回传结果" title="代付异步回传结果" smoothhashscroll="">代付异步回传结果</a></li>
                                 <li><a href="#代付订单查询" title="代付订单查询" smoothhashscroll="">代付订单查询</a></li>
                                 <li><a href="#代付订单查询(商户订单号)" title="代付订单查询(商户订单号)" smoothhashscroll="">代付订单查询(商户订单号)</a></li>
@@ -138,6 +139,14 @@
         <p>Content-Type: <code>application/json</code></p>
         <p><strong>Request</strong> :</p>
         <p><strong>PS</strong> : 签章使用SHA256加密。</p>
+        <p>
+            <strong>USDT 充值</strong> : 请求格式与其他币别相同，差异如下：<br />
+            1. Currency 带入 <code>USDT</code>（须为大写）。<br />
+            2. Service 带入链别对应的<a href="#服务类型" title="服务类型" smoothhashscroll="">服务类型</a>，例如 <code>USDT01</code>=TRC20、<code>USDT02</code>=BSC(BEP20)。<br />
+            3. OrderAmount 以 USDT 计价，只支援整数。<br />
+            4. 会员须按收银页显示的链别与金额转入，<code>实际到账金额</code>须与订单金额一致，金额不符或转错链别将无法自动入账。<br />
+            5. UserName 建议带入会员帐号，方便异常时人工查核。
+        </p>
 
         <!--<p><strong>PS</strong> : CostType 、CostSubCode 請自己定義 。</p>-->
         <table>
@@ -1122,6 +1131,167 @@
             </code>
         </pre>
 
+        <h3 class="" id="USDT代付申请"><a class="anchor hidden-xs" href="#USDT代付申请" title="USDT代付申请" smoothhashscroll=""><span class="octicon octicon-link"></span></a>USDT代付申请</h3>
+        <p>URL: <code>{APIURL}/RequireWithdrawUSDT</code></p>
+        <p>Method: <code>POST</code></p>
+        <p>Content-Type: <code>application/json</code></p>
+
+        <p>
+            <strong>PS : </strong><br />
+            1. 出款至会员链上钱包，出款金额即 OrderAmount（USDT），会员钱包实收金额与 OrderAmount 相同。<br />
+            2. 钱包地址须与链别相符，转错链别或地址的资产将无法追回，请务必于商户端先行校验。<br />
+            3. 链上交易确认需要时间，实际结果以<a href="#代付异步回传结果" title="代付异步回传结果" smoothhashscroll="">代付异步回传结果</a>为准。
+        </p>
+        <p><strong>Request</strong> :</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ManageCode</td>
+                    <td>String</td>
+                    <td>是</td>
+                    <td>商户代码</td>
+                </tr>
+                <tr>
+                    <td>Currency</td>
+                    <td>String</td>
+                    <td>是</td>
+                    <td>
+                        币别，固定带入 <code>USDT</code><br />
+                        <code>须为大写，小写将无法通过验证</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td>OrderAmount</td>
+                    <td>Number</td>
+                    <td>是</td>
+                    <td>
+                        出款金额（USDT）<br />
+                        <code>只支援整数</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Service</td>
+                    <td>String</td>
+                    <td>是</td>
+                    <td>
+                        链别（不分大小写）<br />
+                        <code>USDT01</code> = TRC20<br />
+                        <code>USDT02</code> = BSC(BEP20)<br />
+                        <code>USDT03</code> = Ethereum(ERC20)<br />
+                        <code>USDT04</code> = TON<br />
+                        <code>USDT05</code> = Solana
+                    </td>
+                </tr>
+                <tr>
+                    <td>WalletAddress</td>
+                    <td>String</td>
+                    <td>是</td>
+                    <td>
+                        会员收款钱包地址<br />
+                        TRC20：<code>T</code> 开头共 34 码<br />
+                        BSC / ERC20：<code>0x</code> 开头加 40 码十六进位字元<br />
+                        TON：<code>EQ</code> 或 <code>UQ</code> 开头共 48 码<br />
+                        Solana：32 至 44 码
+                    </td>
+                </tr>
+                <tr>
+                    <td>UserName</td>
+                    <td>String</td>
+                    <td>否</td>
+                    <td>会员帐号或名称，仅供查核使用</td>
+                </tr>
+                <tr>
+                    <td>OrderID</td>
+                    <td>String</td>
+                    <td>是</td>
+                    <td>
+                        订单号<code>保证唯一值</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td>OrderDate</td>
+                    <td>String</td>
+                    <td>是</td>
+                    <td>
+                        订单日期<br />
+                        字串格式要求为 yyyy-MM-dd HH:mm:ss <code>ex:2020-01-01 01:01:01</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td>RevolveUrl</td>
+                    <td>String</td>
+                    <td>是</td>
+                    <td>回调地址</td>
+                </tr>
+                <tr>
+                    <td>ClientIP</td>
+                    <td>String</td>
+                    <td>是</td>
+                    <td>提单会员IP</td>
+                </tr>
+                <tr>
+                    <td>Sign</td>
+                    <td>String</td>
+                    <td>是</td>
+                    <td>
+                        签章:<code>需再使用SHA256加密后转大写</code><br>
+                        <code>OrderAmount如有小数时请将尾数0去除,100.00请带入100 (ex:100.00->100) 后加入签名中</code><br />
+                        格式:ManageCode=商户代码&Currency=币别&OrderID=订单号&OrderAmount=商户订单金额&OrderDate=订单日期&CompanyKey=金钥<br />
+                        <code>只需依照格式内的参数加密，其余参数不加入签名。</code>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <pre>
+            <code class="json">
+                {
+                "ManageCode": "ManageCode",
+                "Currency": "USDT",
+                "OrderAmount": 100,
+                "Service": "USDT01",
+                "WalletAddress": "TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+                "UserName": "member001",
+                "OrderID": "OD001",
+                "OrderDate": "2020-01-01 01:01:01",
+                "RevolveUrl": "https://ReturnUrl",
+                "ClientIP":"111.1.1.11",
+                "Sign":详细内容请见说明
+                }
+            </code>
+        </pre>
+        <p><strong>Response</strong></p>
+        <p>同<a href="#支付寶代付申请" title="支付寶代付申请" smoothhashscroll="">支付寶代付申请</a>。参数有误时 Status=1，Message 说明原因，例如：</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Message</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>币别须为大写 USDT：xxx</td>
+                    <td>Currency 不是大写 USDT</td>
+                </tr>
+                <tr>
+                    <td>不支持的链别：xxx</td>
+                    <td>Service 不在支援的链别内</td>
+                </tr>
+                <tr>
+                    <td>钱包地址格式错误：xxx</td>
+                    <td>WalletAddress 与链别格式不符</td>
+                </tr>
+            </tbody>
+        </table>
+
         <h3 class="" id="代付异步回传结果"><a class="anchor hidden-xs" href="#代付异步回传结果" title="代付异步回传结果" smoothhashscroll=""><span class="octicon octicon-link"></span></a>代付异步回传结果</h3>
         <strong>PS : </strong>
         <p>1 : API 需开启 Post 接口。 </p>
@@ -1723,6 +1893,10 @@
                     <td>INR</td>
                     <td>印度盧比</td>
                 </tr>
+                <tr>
+                    <td>USDT</td>
+                    <td>泰達幣（須為大寫）</td>
+                </tr>
             </tbody>
         </table>
         <!--<h3 class="" id="银行代码"><a class="anchor hidden-xs" href="#银行代码" title="银行代码" smoothhashscroll=""><span class="octicon octicon-link "></span></a>银行代码</h3>
@@ -1837,6 +2011,26 @@
                 <tr>
                     <td></td>
                     <td>请联系客服</td>
+                </tr>
+                <tr>
+                    <td>USDT01</td>
+                    <td>USDT - TRC20</td>
+                </tr>
+                <tr>
+                    <td>USDT02</td>
+                    <td>USDT - BSC(BEP20)</td>
+                </tr>
+                <tr>
+                    <td>USDT03</td>
+                    <td>USDT - Ethereum(ERC20)</td>
+                </tr>
+                <tr>
+                    <td>USDT04</td>
+                    <td>USDT - TON</td>
+                </tr>
+                <tr>
+                    <td>USDT05</td>
+                    <td>USDT - Solana</td>
                 </tr>
 
 

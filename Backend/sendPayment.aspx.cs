@@ -70,7 +70,7 @@ namespace SkyPay.Backend
                 OrderDate = OrderDate.ToString("yyyy-MM-dd HH:mm:ss"),
                 OrderAmount = OrderAmount.ToString("#.##"),
                 RevolveURL = ReturnURL,
-                UserName = "Aaron",
+                UserName = "王明",
                 Description= Description,
                 BankCode= BankCode,
                 BankCardNo = BankCardNo,
@@ -108,9 +108,9 @@ namespace SkyPay.Backend
                     {
                         // ⚠️ Status 不為 0，打印原始回傳資料
                         string errorMsg = $"API Response: {requestData}";
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowError", $"alert('{errorMsg}');", true);
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowError", $"alert({HttpUtility.JavaScriptStringEncode(errorMsg, true)});", true);
 
-              
+
                         // 或用 Response.Write
                         // Response.Write(errorMsg);
                     }
@@ -119,14 +119,14 @@ namespace SkyPay.Backend
                 {
 
                     string errorMsg = $"JSON Parse Error: {ex.Message}\\nResponse: {requestData}";
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowError", $"alert('{errorMsg}');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowError", $"alert({HttpUtility.JavaScriptStringEncode(errorMsg, true)});", true);
                     System.Diagnostics.Debug.WriteLine(errorMsg);
                 }
             }
             else
             {
                 string errorMsg = $"Non-JSON Response: {requestData}";
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowError", $"alert('{errorMsg}');", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowError", $"alert({HttpUtility.JavaScriptStringEncode(errorMsg, true)});", true);
                 System.Diagnostics.Debug.WriteLine(errorMsg);
             }
         }
@@ -228,6 +228,8 @@ namespace SkyPay.Backend
                             }
                             else
                             {
+                                string errorBody = response.Content?.ReadAsStringAsync().GetAwaiter().GetResult();
+                                result = $"HTTP {(int)response.StatusCode} {response.StatusCode}: {errorBody}";
                                 //PayDB.InsertPaymentTransferLog("状态码有误:" + response.StatusCode + ", RequestJsonAPI 回传结果:" + response.Content, 2, "", "");
                             }
 
