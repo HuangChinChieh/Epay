@@ -1351,9 +1351,9 @@
                     "render": function (data, display, rowdata) {
                         if (rowdata.Status == 2) {
                             if (rowdata.DecimalPlaces == 1) {
-                                return toCurrency(Math.floor((rowdata.Amount * rowdata.WithdrawRate * 0.01) + rowdata.CollectCharge));
+                                return toCurrency(Math.floor((rowdata.Amount * rowdata.DownRate * 0.01) + rowdata.CollectCharge));
                             } else {
-                                return toCurrency((rowdata.Amount * rowdata.WithdrawRate * 0.01) + rowdata.CollectCharge);
+                                return toCurrency((rowdata.Amount * rowdata.DownRate * 0.01) + rowdata.CollectCharge);
                             }
 
                         } else {
@@ -1453,7 +1453,7 @@
                 for (var i = 0; i < d.data.length; i++) {
                     var data = d.data[i];
                     if (data.Status==2) {
-                        amount += (data.Amount * data.WithdrawRate * 0.01) + data.CollectCharge;
+                        amount += (data.Amount * data.DownRate * 0.01) + data.CollectCharge;
                     }
                 }
 
@@ -1573,9 +1573,9 @@
                     "render": function (data, display, rowdata) {
                         if (rowdata.Status == 2) {
                             if (rowdata.DecimalPlaces == 1) {
-                                return toCurrency(Math.floor((rowdata.Amount * rowdata.WithdrawRate * 0.01) + rowdata.CollectCharge));
+                                return toCurrency(Math.floor((rowdata.Amount * rowdata.DownRate * 0.01) + rowdata.CollectCharge));
                             } else {
-                                return toCurrency((rowdata.Amount * rowdata.WithdrawRate * 0.01) + rowdata.CollectCharge);
+                                return toCurrency((rowdata.Amount * rowdata.DownRate * 0.01) + rowdata.CollectCharge);
                             }
 
                         } else {
@@ -2127,9 +2127,9 @@
 
                             if (data.Status == 2) {
                                 if (data.DecimalPlaces == 1) {
-                                    collectCharge= Math.floor((data.Amount * data.WithdrawRate * 0.01) + data.CollectCharge);
+                                    collectCharge= Math.floor((data.Amount * data.DownRate * 0.01) + data.CollectCharge);
                                 } else {
-                                    collectCharge= (data.Amount * data.WithdrawRate * 0.01) + data.CollectCharge;
+                                    collectCharge= (data.Amount * data.DownRate * 0.01) + data.CollectCharge;
                                 }
                             } 
                      
