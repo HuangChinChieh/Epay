@@ -1092,6 +1092,12 @@
                     "title": "银行卡持有人", "data": "BankCardName"
                 },
                 {
+                    "title": "备注", "data": "Description",
+                    "render": function (data) {
+                        return data ? $('<div>').text(data).html() : '';
+                    }
+                },
+                {
                     "title": "状态", "data": "Status",
                     "render": function (data, display, rowdata) {
                         switch (data) {

@@ -951,6 +951,10 @@
                             <div class="form-group">
                                 <input type="text" id="input_BankCardName" class="form-control thousand-symbols">
                             </div>
+                            <label for="input_Description">备注 : </label>
+                            <div class="form-group">
+                                <input type="text" id="input_Description" class="form-control" maxlength="200">
+                            </div>
                             <div class="text-center">
                                 <button type="button" class="btn btn-raised btn-primary btn-round waves-effect" id="btn_Save">储存</button>
                                 <button type="button" class="btn btn-raised btn-primary btn-round waves-effect" id="btn_Cancel">取消</button>
@@ -1005,10 +1009,11 @@
         var UserIP = $("#input_UserIP").val().trim();
         var BankCard = $("#input_BankCard").val().trim();
         var BankCardName = $("#input_BankCardName").val().trim();
+        var Description = $("#input_Description").val().trim();
         var CompanyID = selCompanyid;
 
 
-        api.InsertBlackList( CompanyID, UserIP, BankCard, BankCardName, function (success, obj) {
+        api.InsertBlackList( CompanyID, UserIP, BankCard, BankCardName, Description, function (success, obj) {
                 if (success) {
                     if (obj.ResultCode == 0) {
                         parent.successAlert(function () {

@@ -16521,8 +16521,8 @@ public class BackendDB {
         string SS;
         System.Data.SqlClient.SqlCommand DBCmd = null;
 
-        SS = " INSERT INTO BlackList (forCompanyID, UserIP, BankCard, BankCardName,BlackAdminID) " +
-             " VALUES (@forCompanyID, @UserIP, @BankCard, @BankCardName,@BlackAdminID)";
+        SS = " INSERT INTO BlackList (forCompanyID, UserIP, BankCard, BankCardName,BlackAdminID,Description) " +
+             " VALUES (@forCompanyID, @UserIP, @BankCard, @BankCardName,@BlackAdminID,@Description)";
 
         DBCmd = new System.Data.SqlClient.SqlCommand();
         DBCmd.CommandText = SS;
@@ -16532,6 +16532,7 @@ public class BackendDB {
         DBCmd.Parameters.Add("@BankCard", SqlDbType.VarChar).Value = Model.BankCard;
         DBCmd.Parameters.Add("@BankCardName", SqlDbType.NVarChar).Value = Model.BankCardName;
         DBCmd.Parameters.Add("@BlackAdminID", SqlDbType.Int).Value = AdminID;
+        DBCmd.Parameters.Add("@Description", SqlDbType.NVarChar, 200).Value = string.IsNullOrEmpty(Model.Description) ? (object)DBNull.Value : Model.Description;
         returnValue = DBAccess.ExecuteDB(Pay.DBConnStr, DBCmd);
         //RedisCache.CompanyPoint.UpdateCompanyPointByID(CompanyID);
 

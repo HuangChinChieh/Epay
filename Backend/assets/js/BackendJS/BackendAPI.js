@@ -7398,7 +7398,7 @@ var BackendAPI = function (BID, APIUrl) {
     //#endregion
 
     //#region 黑名單
-    this.InsertBlackList = function (CompanyID, userIP, bankCard, bankCardName, cb) {
+    this.InsertBlackList = function (CompanyID, userIP, bankCard, bankCardName, description, cb) {
         var url = APIUrl + "/InsertBlackList";
         var postData;
 
@@ -7407,7 +7407,8 @@ var BackendAPI = function (BID, APIUrl) {
             forCompanyID: CompanyID,
             UserIP: userIP,
             BankCard: bankCard,
-            BankCardName: bankCardName
+            BankCardName: bankCardName,
+            Description: description
         };
 
         callServiceByPost(url, postData, function (success, text) {

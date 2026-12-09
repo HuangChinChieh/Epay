@@ -1214,6 +1214,7 @@ public class DBModel {
         public string UserIP { get; set; }
         public int Status { get; set; }
         public string CreateDate2 { get; set; }
+        public string Description { get; set; }
 
     }
 
