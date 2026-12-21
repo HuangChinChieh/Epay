@@ -4762,7 +4762,7 @@ var BackendAPI = function (BID, APIUrl) {
     };
 
 
-    this.insertCompanyTableResult = function (companyName, companyCode, URL, companyType, parentCompanyID, contacterName, contacterMobile, contacterMethod, contacterMethodAccount, contacterEmail, withdrawType, ServiceType, backendLoginIPType, withdrawAPIType, backendWithdrawType, providerGroupID, currencyType, backendWithdrawIPType, timezone, DailyWithdrawalLimit, hasDownstream, backendIdleLockEnable, backendIdleLockSeconds, cb) {
+    this.insertCompanyTableResult = function (companyName, companyCode, URL, companyType, parentCompanyID, contacterName, contacterMobile, contacterMethod, contacterMethodAccount, contacterEmail, withdrawType, ServiceType, backendLoginIPType, withdrawAPIType, backendWithdrawType, providerGroupID, currencyType, backendWithdrawIPType, timezone, DailyWithdrawalLimit, AutoWithdrawalMaxAmount, hasDownstream, backendIdleLockEnable, backendIdleLockSeconds, cb) {
         var url = APIUrl + "/InsertCompanyTableResult";
         var postData;
 
@@ -4788,6 +4788,7 @@ var BackendAPI = function (BID, APIUrl) {
             BackendWithdrawIPType: backendWithdrawIPType,
             Timezone: timezone,
             DailyWithdrawalLimit: DailyWithdrawalLimit,
+            AutoWithdrawalMaxAmount: AutoWithdrawalMaxAmount,
             HasDownstream: hasDownstream,
             BackendIdleLockEnable: backendIdleLockEnable,
             BackendIdleLockSeconds: backendIdleLockSeconds
@@ -4808,7 +4809,7 @@ var BackendAPI = function (BID, APIUrl) {
         });
     };
 
-    this.updateCompanyTableResult = function (companyName, companyCode, URL, companyType, parentCompanyID, companyID, companyState, contacterName, contacterMobile, contacterMethod, contacterMethodAccount, contacterEmail, withdrawType, ServiceType, checkCompanyWithdrawUrl, backendLoginIPType, withdrawAPIType, backendWithdrawType, providerGroups, checkCompanyWithdrawType, description, backendWithdrawIPType, timezone, DailyWithdrawalLimit, hasDownstream, backendIdleLockEnable, backendIdleLockSeconds, cb) {
+    this.updateCompanyTableResult = function (companyName, companyCode, URL, companyType, parentCompanyID, companyID, companyState, contacterName, contacterMobile, contacterMethod, contacterMethodAccount, contacterEmail, withdrawType, ServiceType, checkCompanyWithdrawUrl, backendLoginIPType, withdrawAPIType, backendWithdrawType, providerGroups, checkCompanyWithdrawType, description, backendWithdrawIPType, timezone, DailyWithdrawalLimit, AutoWithdrawalMaxAmount, hasDownstream, backendIdleLockEnable, backendIdleLockSeconds, cb) {
         var url = APIUrl + "/UpdateCompanyTableResult";
         var postData;
 
@@ -4838,6 +4839,7 @@ var BackendAPI = function (BID, APIUrl) {
             BackendWithdrawIPType: backendWithdrawIPType,
             Timezone: timezone,
             DailyWithdrawalLimit: DailyWithdrawalLimit,
+            AutoWithdrawalMaxAmount: AutoWithdrawalMaxAmount,
             HasDownstream: hasDownstream,
             BackendIdleLockEnable: backendIdleLockEnable,
             BackendIdleLockSeconds: backendIdleLockSeconds

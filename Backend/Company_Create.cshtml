@@ -80,7 +80,7 @@
     <!-- sweetalert Plugin Js -->
     <script src="~/Backend/assets/plugins/sweetalert/sweetalert.min.js"></script>
     <script src="~/Backend/assets/plugins/jquery-spinner/js/jquery.spinner.js"></script>
-    <script src="~/Backend/assets/js/BackendJS/BackendAPI.js?20200326"></script>
+    <script src="~/Backend/assets/js/BackendJS/BackendAPI.js?20261216"></script>
     <script src="~/Backend/assets/js/AutoNumeric.js"></script>
     <script src="~/Backend/assets/js/ion.sound.min.js"></script>
     <!-- JQuery 頁籤 Js -->
@@ -1132,6 +1132,13 @@
                                             <input type="number" id="DailyWithdrawalLimit" class="form-control" style="width:50%" value="0">
                                         </div>
                                     </div>
+                                    <div style="display:block;">
+                                        <label style="font-weight: bold;">自動代付單筆金額上限 : </label>
+                                        <div class="inlineblock">
+                                            <input type="number" id="AutoWithdrawalMaxAmount" class="form-control" style="width:50%" value="0" min="0" step="0.01">
+                                        </div>
+                                        <span style="color:#999;">超過此金額轉後台審核，0=不限</span>
+                                    </div>
 
                                 </div>
                             </div>
@@ -1262,6 +1269,7 @@
             var backendLoginIPType = $('input[name=BackendLoginIPType]:checked').val();
             var backendWithdrawIPType = $('input[name=BackendWithdrawIPType]:checked').val();
             var DailyWithdrawalLimit = $('#DailyWithdrawalLimit').val();
+            var AutoWithdrawalMaxAmount = $("#AutoWithdrawalMaxAmount").val() || 0;
 
             if (withdrawType == "1") {
                 if ($("#select_ServiceType").val() == 0) {
@@ -1301,7 +1309,7 @@
                 return;
             }
 
-            api.insertCompanyTableResult(companyName, companyCode, URL, companyType, parentCompanyID, contacterName, contacterMobile, contacterMethod, contacterMethodAccount, contacterEmail, withdrawType, ServiceType, backendLoginIPType, withdrawAPIType, backendWithdrawType, providerGroupID, currencyType, backendWithdrawIPType, timezone, DailyWithdrawalLimit, hasDownstream, backendIdleLockEnable, backendIdleLockSeconds, function (success, obj) {
+            api.insertCompanyTableResult(companyName, companyCode, URL, companyType, parentCompanyID, contacterName, contacterMobile, contacterMethod, contacterMethodAccount, contacterEmail, withdrawType, ServiceType, backendLoginIPType, withdrawAPIType, backendWithdrawType, providerGroupID, currencyType, backendWithdrawIPType, timezone, DailyWithdrawalLimit, AutoWithdrawalMaxAmount, hasDownstream, backendIdleLockEnable, backendIdleLockSeconds, function (success, obj) {
                 if (success) {
                     if (obj.ResultCode == 0) {
                         TempData = {

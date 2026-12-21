@@ -1092,6 +1092,14 @@
                                     </div>
                                 </div>
                                 <div class="row" style="margin:0">
+                                    <div class="col-lg-6 col-md-6">
+                                    </div>
+                                    <div class="col-lg-6 col-sm-6 col-md-6">
+                                        <span> 自動代付單筆金額上限：</span>
+                                        <span id="b_AutoWithdrawalMaxAmount"></span>
+                                    </div>
+                                </div>
+                                <div class="row" style="margin:0">
                                     <div class="col-lg-6 col-sm-6 col-md-6">
                                         <span> 备注：</span>
                                         <span id="b_Description"></span>
@@ -2006,6 +2014,7 @@
             $("#pContacterName").text(CSeleData[0]["ContacterName"]);
             $("#pContacterMobile").text(CSeleData[0]["ContacterMobile"]);
             $("#b_DailyWithdrawalLimit").text(CSeleData[0]["DailyWithdrawalLimit"]);
+            $("#b_AutoWithdrawalMaxAmount").text(CSeleData[0]["AutoWithdrawalMaxAmount"] > 0 ? CSeleData[0]["AutoWithdrawalMaxAmount"] : "不限");
             $("#b_Description").text(CSeleData[0]["Description"]);
             //CompanyKey栏位处理
             $('#inputUnlockCompanyKey').hide();
