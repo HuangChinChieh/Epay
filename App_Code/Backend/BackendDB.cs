@@ -231,7 +231,7 @@ public class BackendDB {
         return returnValue;
     }
 
-    public List<DBModel.Company> GetCompany2(int forCompanyID, int CompanyType) {
+    public List<DBModel.Company> GetCompany2(int forCompanyID, int CompanyType, bool includeDisabled = false) {
         List<DBModel.Company> returnValue = null;
         string SS;
         SqlCommand DBCmd = null;
@@ -253,7 +253,10 @@ public class BackendDB {
                 SS += "  AND  c.SortKey LIKE @SortKey + '%' And  c.CompanyID <> @CompanyID";
             }
         }
-        SS += " AND CompanyState=0 ";
+        //includeDisabled=true 時一併列出停用商戶(Company_Maint 用)
+        if (!includeDisabled) {
+            SS += " AND CompanyState=0 ";
+        }
         SS += " order by SortKey ";
 
 
@@ -12500,8 +12503,9 @@ public class BackendDB {
         DBCmd = new System.Data.SqlClient.SqlCommand();
         DBCmd.CommandText = SS;
         DBCmd.CommandType = CommandType.Text;
-        DBCmd.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = SearchData.StartDate.Date;
-        DBCmd.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = SearchData.EndDate.Date.AddDays(1).AddSeconds(-1);
+        //VPay、WELLPay 的頁面只傳日期，未帶 SearchByTime 時維持查整天
+        DBCmd.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = SearchData.SearchByTime ? SearchData.StartDate : SearchData.StartDate.Date;
+        DBCmd.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = SearchData.SearchByTime ? SearchData.EndDate.AddSeconds(59) : SearchData.EndDate.Date.AddDays(1).AddSeconds(-1);
         DBCmd.Parameters.Add("@CompanyID", SqlDbType.Int).Value = SearchData.CompanyID;
         DBCmd.Parameters.Add("@OperatorType", SqlDbType.Int).Value = SearchData.OperatorType;
         DBCmd.Parameters.Add("@CurrencyType", SqlDbType.VarChar).Value = SearchData.CurrencyType;

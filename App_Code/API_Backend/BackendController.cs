@@ -456,6 +456,31 @@ public class BackendController : ApiController {
         return _CompanyTableResult;
     }
 
+    // 同 GetCompanyTableResult2，但包含停用商戶(Company_Maint 下拉選單用)
+    [HttpGet]
+    [HttpPost]
+    [ActionName("GetCompanyTableResultIncludeDisabled")]
+    public CompanyTableResult GetCompanyTableResultIncludeDisabled([FromBody] string BID) {
+        CompanyTableResult _CompanyTableResult = new CompanyTableResult();
+
+        if (!RedisCache.BIDContext.CheckBIDExist(BID)) {
+            _CompanyTableResult.ResultCode = APIResult.enumResult.SessionError;
+            return _CompanyTableResult;
+        }
+
+        RedisCache.BIDContext.BIDInfo AdminData = RedisCache.BIDContext.GetBIDInfo(BID);
+
+        BackendDB backendDB = new BackendDB();
+        List<DBModel.Company> companys = backendDB.GetCompany2(AdminData.forCompanyID, AdminData.CompanyType, true);
+        if (companys != null) {
+            _CompanyTableResult.CompanyResults = companys;
+            _CompanyTableResult.ResultCode = APIResult.enumResult.OK;
+        } else {
+            _CompanyTableResult.ResultCode = APIResult.enumResult.NoData;
+        }
+        return _CompanyTableResult;
+    }
+
     [HttpGet]
     [HttpPost]
     [ActionName("GetAgentCompany")]

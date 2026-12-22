@@ -1433,6 +1433,7 @@ public class FromBody {
         public string BID { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
+        public bool SearchByTime { get; set; }    //true=StartDate、EndDate 含時分，false=查整天
         public int CompanyID { get; set; }
         public string ProviderCode { get; set; }
         public string CurrencyType { get; set; }

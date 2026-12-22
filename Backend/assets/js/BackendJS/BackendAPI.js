@@ -4672,6 +4672,27 @@ var BackendAPI = function (BID, APIUrl) {
         });
     };
 
+    // 同 getCompanyTableResult2，但包含停用商戶
+    this.getCompanyTableResultIncludeDisabled = function (cb) {
+
+        var url;
+        url = APIUrl + "/GetCompanyTableResultIncludeDisabled";
+
+        callServiceByPost(url, BID, function (success, text) {
+            if (success == true) {
+                var obj = getJSON(text);
+
+                if (cb) {
+                    cb(true, obj);
+                }
+            } else {
+                if (cb) {
+                    cb(false, text);
+                }
+            }
+        });
+    };
+
     this.getAgentCompany = function (cb) {
 
         var url;

@@ -89,7 +89,7 @@
     <!-- sweetalert Plugin Js -->
     <script src="~/Backend/assets/plugins/sweetalert/sweetalert.min.js"></script>
     <script src="~/Backend/assets/plugins/jquery-spinner/js/jquery.spinner.js"></script>
-    <script src="~/Backend/assets/js/BackendJS/BackendAPI.js?20200326"></script>
+    <script src="~/Backend/assets/js/BackendJS/BackendAPI.js?20261222"></script>
     <script src="~/Backend/assets/js/AutoNumeric.js"></script>
     <script src="~/Backend/assets/js/ion.sound.min.js"></script>
     <!-- JQuery 頁籤 Js -->
@@ -1706,7 +1706,7 @@
 
         //#region 建立左邊商戶tree
         function createCompanyTree() {
-            api.getCompanyTableResult2(function (success, obj) {
+            api.getCompanyTableResultIncludeDisabled(function (success, obj) {
                 if (obj.ResultCode == 0) {
                     CData = obj.CompanyResults;
 
@@ -1781,6 +1781,7 @@
                 }
                 if (sortData[i].CompanyType == 2) {
                     CompanyName += '(代理)' + sortData[i].CompanyName;
+                    if (sortData[i].CompanyState != 0) CompanyName += '(停用)';
                     if (sortData[i].InsideLevel == 0) {
                         $('#select_company').append('<option style="color:red;font-weight: bold;" value="' + sortData[i].CompanyID + '">' + CompanyName + '</option>');
                     } else if (sortData[i].InsideLevel == 1) {
@@ -1799,6 +1800,7 @@
                 }
                 else {
                     CompanyName += sortData[i].CompanyName;
+                    if (sortData[i].CompanyState != 0) CompanyName += '(停用)';
                     //$('#select_company').append('<option style="color:black" value="' + sortData[i].CompanyID + '">' + CompanyName + '</option>');
                     if (sortData[i].InsideLevel == 0) {
                         $('#select_company').append('<option style="color:black;" value="' + sortData[i].CompanyID + '">' + CompanyName + '</option>');
